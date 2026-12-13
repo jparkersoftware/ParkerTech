@@ -221,7 +221,7 @@ export const products: Product[] = [
     origin:
       "FamilyOne started from a familiar problem: a family's week spread across separate calendars, shopping lists, reading records and homework websites, with mornings that depended on someone reminding everyone. ParkerTech brought it all into one app, with children's routines on their own iPad and learning that adapts to each child. It is being tested with a small group of founding families before it opens to everyone.",
     pricing:
-      'Free for up to two children. Organiser: £4.99 a month or £49.99 a year for two children, plus £3 a month (£30 a year) for each extra child. Learning, added to the Organiser: £9 a month (£80 a year) for the first child and £6 a month (£54 a year) for each brother or sister. Prices include VAT.',
+      'Free for up to two children. Organiser: £4.99 a month or £49.99 a year for two children, plus £3 a month (£30 a year) for each extra child. Learning, added to the Organiser: £9 a month (£80 a year) for the first child and £6 a month (£54 a year) for each brother or sister.',
     trial: '14 days of everything for new families, with no card needed.',
     dataProtection:
       "Family data is stored in London. Practice questions are written and marked by Anthropic's Claude, which processes requests in the US; they carry a year group and subject, never a child's name. No adverts.",
