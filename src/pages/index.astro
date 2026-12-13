@@ -19,8 +19,11 @@ const featured = ['parkermarker', 'staff-leave-request-system', 'leadership-data
   .map(projectBySlug)
   .filter((p) => p !== undefined);
 
+// FamilyOne is for families, not schools, so it doesn't count here.
+const schoolProjects = projects.filter((p) => p.client.type !== 'Families');
+
 const heroFacts = [
-  `${projects.length} school projects delivered`,
+  `${schoolProjects.length} school projects delivered`,
   `${products.length} live products`,
   'UK-hosted data',
 ];

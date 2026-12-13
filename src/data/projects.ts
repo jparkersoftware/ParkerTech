@@ -54,6 +54,34 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: 'FamilyOne',
+    slug: 'familyone',
+    kind: 'Product',
+    service: 'software-products',
+    categories: ['Products'],
+    outcome: 'Routines, homework and the weekly shop in one app, now with its first testing families.',
+    summary:
+      "A family organiser for UK households: children's checklists on their own iPad, practice that adapts as they improve, and the family calendar, meals and shopping in one place.",
+    client: { type: 'Families', region: 'UK' },
+    challenge:
+      'Family life with school-age children runs on lots of separate things: a calendar on one phone, a shopping list on another, a reading record in a school bag, homework on a website and a morning routine that only works if someone keeps reminding everyone. Learning apps set much the same questions whatever a child could already do, and parents had no clear view of what had actually been practised. Families needed one place for the whole household, which children could use on their own without reaching anything else.',
+    built: [
+      "A kid mode for a shared iPad: each child taps their picture, enters a PIN and sees only their own morning, after-school and evening checklist, earning stars a parent approves",
+      'Adaptive practice in every subject, with questions written by AI that get harder after two right answers and easier after a miss, and a mastery chart across National Curriculum topics',
+      'Homework built on Oak National Academy lessons, set by a parent or planned automatically for the week',
+      'A times tables trainer with 60-second time trials that keeps bringing back the facts a child finds hardest',
+      "Spellings, a reading log parents sign off, rotating chores, pocket money and a Sunday summary of each child's week",
+      "A shared family calendar that syncs with Google Calendar, recipes, a calorie-aware meal planner and shopping lists built from the week's meals",
+      'Subscriptions through Stripe on the web and Google Play in the Android app',
+    ],
+    result:
+      "FamilyOne went from first commit to a working product in under three weeks. It is being tested with a small group of founding families before it opens to everyone. Only time spent genuinely answering counts towards a child's learning minutes, so guessing earns nothing, and children's names are never sent to the AI. Families can register interest at familyone.co.uk.",
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Firebase', 'Anthropic API', 'Oak National Academy API', 'Stripe'],
+    year: '2026',
+    cover: '/projects/familyone.webp',
+    coverAlt: "FamilyOne home page: children's checklists, adaptive learning and the family calendar, meals and shopping in one place",
+  },
+  {
     title: 'ParkerMarker',
     slug: 'parkermarker',
     kind: 'Product',
