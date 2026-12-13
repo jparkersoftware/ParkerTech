@@ -75,7 +75,7 @@ export const projects: Project[] = [
       'Subscriptions through Stripe on the web and Google Play in the Android app',
     ],
     result:
-      "FamilyOne went from first commit to a working product in under three weeks. It is being tested with a small group of founding families before it opens to everyone. Only time spent genuinely answering counts towards a child's learning minutes, so guessing earns nothing, and children's names are never sent to the AI. Families can register interest at familyone.co.uk.",
+      "FamilyOne is being tested with a small group of founding families before it opens to everyone. Only time spent genuinely answering counts towards a child's learning minutes, so guessing earns nothing, and children's names are never sent to the AI. Families can register interest at familyone.co.uk.",
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'Firebase', 'Anthropic API', 'Oak National Academy API', 'Stripe'],
     year: '2026',
     cover: '/projects/familyone.webp',
