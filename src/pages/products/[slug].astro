@@ -14,13 +14,14 @@ export function getStaticPaths() {
 }
 
 const { product } = Astro.props as { product: Product };
+const forFamilies = product.market === 'families';
 
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: product.name,
   description: product.summary,
-  applicationCategory: 'EducationalApplication',
+  applicationCategory: forFamilies ? 'LifestyleApplication' : 'EducationalApplication',
   operatingSystem: 'Web browser',
   url: product.liveUrl,
   image: new URL(product.image.src, site.url).href,
@@ -59,7 +60,16 @@ const schema = {
                 <Icon name="arrow-up-right" size={16} />
                 <span class="visually-hidden">(opens in new tab)</span>
               </a>
-              <a class="btn btn-secondary" href="/contact?topic=Software%20products">Ask for a demo</a>
+              {
+                forFamilies ? (
+                  <a class="btn btn-secondary" href={`${product.liveUrl}/#interest`} target="_blank" rel="noopener noreferrer">
+                    Register interest
+                    <span class="visually-hidden">(opens in new tab)</span>
+                  </a>
+                ) : (
+                  <a class="btn btn-secondary" href="/contact?topic=Software%20products">Ask for a demo</a>
+                )
+              }
             </div>
           </div>
           <BrowserFrame src={product.image.src} alt={product.image.alt} eager />
@@ -160,7 +170,11 @@ const schema = {
 
     <CtaBand
       title={`Talk to us about ${product.name}`}
-      text={`Ask for a demo, pricing for your school, or help getting started. ${site.responseTime}`}
+      text={
+        forFamilies
+          ? `Questions about ${product.name}, or interested in testing it with your family? ${site.responseTime}`
+          : `Ask for a demo, pricing for your school, or help getting started. ${site.responseTime}`
+      }
     />
   </main>
   <Footer />

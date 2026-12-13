@@ -1,0 +1,106 @@
+---
+import Icon from './Icon.astro';
+import type { Product } from '../data/products';
+
+/** A product card on /products. `level` is the heading level for the product name. */
+interface Props {
+  p: Product;
+  level?: 2 | 3;
+}
+const { p, level = 2 } = Astro.props;
+const Heading = level === 3 ? 'h3' : 'h2';
+const forFamilies = p.market === 'families';
+---
+
+<article class="card product">
+  <div class="product-head">
+    <img src={p.logo} alt="" width="44" height="44" />
+    <Heading>
+      <a href={`/products/${p.slug}`}>{p.name}</a>
+    </Heading>
+  </div>
+  <p class="product-tagline">{p.tagline}</p>
+  <dl class="product-facts">
+    <div>
+      <dt>Who it's for</dt>
+      <dd>{p.audienceLine}</dd>
+    </div>
+    <div>
+      <dt>Pricing</dt>
+      <dd>{p.pricing || 'On request, for departments, schools and trusts.'}</dd>
+    </div>
+  </dl>
+  <div class="product-actions">
+    <a class="btn btn-primary" href={`/products/${p.slug}`}>
+      About {p.name}
+    </a>
+    <a class="btn btn-secondary" href={p.liveUrl} target="_blank" rel="noopener noreferrer">
+      Visit product site
+      <Icon name="arrow-up-right" size={16} />
+      <span class="visually-hidden">(opens in new tab)</span>
+    </a>
+    {
+      forFamilies ? (
+        <a class="text-link" href={`${p.liveUrl}/#interest`} target="_blank" rel="noopener noreferrer">
+          Register interest
+          <span class="visually-hidden">(opens in new tab)</span>
+        </a>
+      ) : (
+        <a class="text-link" href="/contact?topic=Software%20products">Ask for a demo</a>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .product {
+    display: flex;
+    flex-direction: column;
+  }
+  .product-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .product-head :is(h2, h3) {
+    font-size: 1.625rem;
+  }
+  .product-head a:hover {
+    color: var(--accent);
+  }
+  .product-tagline {
+    margin-top: 0.75rem;
+    font-weight: 600;
+    color: var(--teal);
+  }
+  .product-facts {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .product-facts dt {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .product-facts dd {
+    margin-top: 0.2rem;
+    color: var(--text-muted);
+  }
+  .product-actions {
+    margin-top: auto;
+    padding-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+  .product-actions .text-link {
+    align-self: center;
+    margin-top: 0.25rem;
+    font-weight: 600;
+  }
+</style>

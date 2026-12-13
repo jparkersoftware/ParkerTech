@@ -12,7 +12,7 @@ import ProcessSteps from '../components/ProcessSteps.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { site } from '../data/site';
 import { projects, projectBySlug } from '../data/projects';
-import { products } from '../data/products';
+import { schoolProducts } from '../data/products';
 
 // One product and two bespoke builds.
 const featured = ['parkermarker', 'staff-leave-request-system', 'leadership-data-dashboards']
@@ -24,7 +24,7 @@ const schoolProjects = projects.filter((p) => p.client.type !== 'Families');
 
 const heroFacts = [
   `${schoolProjects.length} school projects delivered`,
-  `${products.length} live products`,
+  `${schoolProducts.length} live products`,
   'UK-hosted data',
 ];
 ---

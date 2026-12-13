@@ -137,7 +137,9 @@ const schema = {
           {
             product && (
               <p class="cs-product">
-                {product.name} is available to any school.{' '}
+                {product.market === 'families'
+                  ? `${product.name} is being tested with families before it opens to everyone.`
+                  : `${product.name} is available to any school.`}{' '}
                 <a class="text-link" href={`/products/${product.slug}`}>
                   See the {product.name} product page
                 </a>

@@ -78,6 +78,8 @@ export const projects: Project[] = [
       "FamilyOne is being tested with a small group of founding families before it opens to everyone. Only time spent genuinely answering counts towards a child's learning minutes, so guessing earns nothing, and children's names are never sent to the AI. Families can register interest at familyone.co.uk.",
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'Firebase', 'Anthropic API', 'Oak National Academy API', 'Stripe'],
     year: '2026',
+    product: 'familyone',
+    logo: '/logos/familyone.svg',
     cover: '/projects/familyone.webp',
     coverAlt: "FamilyOne home page: children's checklists, adaptive learning and the family calendar, meals and shopping in one place",
   },

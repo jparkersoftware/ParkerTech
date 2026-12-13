@@ -34,6 +34,11 @@ export interface Product {
   gallery?: { src: string; caption: string }[];
   /** Matching case study slug. */
   caseStudy: string;
+  /**
+   * Who it is for. Defaults to 'schools'. 'families' lists it under "For families"
+   * on /products and swaps the school demo, pricing and contact wording.
+   */
+  market?: 'schools' | 'families';
 }
 
 export const products: Product[] = [
@@ -163,4 +168,70 @@ export const products: Product[] = [
     ],
     caseStudy: 'pm-review',
   },
+  {
+    slug: 'familyone',
+    name: 'FamilyOne',
+    market: 'families',
+    pageTitle: 'FamilyOne: family organiser and adaptive learning app',
+    logo: '/logos/familyone.svg',
+    tagline: 'Calmer mornings. Homework that adapts.',
+    summary:
+      'A family organiser for UK households. Children tick off their routines on their own iPad and practise with questions that adapt as they improve, while parents share the calendar, meals, shopping and to-do lists in one place.',
+    audienceLine: 'Families with children from Reception to GCSE.',
+    audience: [
+      {
+        role: 'Parents',
+        text: 'One shared calendar, meal plan, shopping list and to-do list, and a clear view of what each child has practised.',
+      },
+      {
+        role: 'Children',
+        text: 'Their own checklist, stars to earn and practice at the right level, on an iPad that opens only FamilyOne.',
+      },
+      {
+        role: 'Both parents',
+        text: 'The second parent joins with an invite code, and lists and the shopping update live for both.',
+      },
+    ],
+    features: [
+      {
+        title: "Children's checklists",
+        text: 'Morning, after-school and evening routines on a shared iPad. Children sign in with a picture and PIN and earn stars a parent approves.',
+      },
+      {
+        title: 'Practice that adapts',
+        text: 'Questions in every subject get harder after two right answers and easier after a miss, with a mastery chart across National Curriculum topics. Guesses earn nothing.',
+      },
+      {
+        title: 'Homework from Oak lessons',
+        text: 'Set Oak National Academy lessons, or plan the week automatically. Each lesson has a video, a quiz and practice on what it taught.',
+      },
+      {
+        title: 'Times tables, spellings and reading',
+        text: 'A times tables trainer with time trials, Look-Say-Cover-Write-Check spellings and a reading log that parents sign off.',
+      },
+      {
+        title: 'Calendar, meals and shopping',
+        text: "A family calendar that syncs with Google Calendar, recipes, a meal planner and shopping lists built from the week's meals.",
+      },
+      {
+        title: 'Rewards and pocket money',
+        text: "Goals and treats to spend stars on, rotating chores, pocket money and a Sunday summary of each child's week.",
+      },
+    ],
+    origin:
+      "FamilyOne started from a familiar problem: a family's week spread across separate calendars, shopping lists, reading records and homework websites, with mornings that depended on someone reminding everyone. ParkerTech brought it all into one app, with children's routines on their own iPad and learning that adapts to each child. It is being tested with a small group of founding families before it opens to everyone.",
+    pricing: 'A free plan for up to two children, with paid plans that add learning and more. Prices will be confirmed when FamilyOne opens.',
+    trial: '14 days of everything for new families, with no card needed.',
+    dataProtection:
+      "Family data is stored in London. Practice questions are written and marked by Anthropic's Claude, which processes requests in the US; they carry a year group and subject, never a child's name. No adverts.",
+    liveUrl: 'https://familyone.co.uk',
+    image: {
+      src: '/projects/familyone.webp',
+      alt: "FamilyOne home page: children's checklists, adaptive learning and the family calendar, meals and shopping in one place",
+    },
+    caseStudy: 'familyone',
+  },
 ];
+
+export const schoolProducts = products.filter((p) => (p.market ?? 'schools') === 'schools');
+export const familyProducts = products.filter((p) => p.market === 'families');
