@@ -12,7 +12,6 @@ import ProcessSteps from '../components/ProcessSteps.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { site } from '../data/site';
 import { projects, projectBySlug } from '../data/projects';
-import { schoolProducts } from '../data/products';
 
 // One product and two bespoke builds.
 const featured = ['parkermarker', 'staff-leave-request-system', 'leadership-data-dashboards']
@@ -24,11 +23,7 @@ const featured = ['parkermarker', 'staff-leave-request-system', 'leadership-data
 const notSchools = ['familyone', 'school-safety-partnership'];
 const schoolProjects = projects.filter((p) => !notSchools.includes(p.slug));
 
-const heroFacts = [
-  `${schoolProjects.length} school projects delivered`,
-  `${schoolProducts.length} live products`,
-  'UK-hosted data',
-];
+const heroFacts = [`${schoolProjects.length} school projects delivered`];
 ---
 
 <Layout>
