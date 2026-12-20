@@ -18,13 +18,15 @@ const { project } = Astro.props as { project: Project };
 const service = serviceBySlug(project.service);
 const product = products.find((p) => p.slug === project.product);
 const client = [project.client.type, project.client.region].filter(Boolean).join(', ');
+const website = project.website;
+const websiteHost = website ? new URL(website.url).hostname.replace(/^www\./, '') : '';
 
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: `${project.title} case study`,
   description: project.summary,
-  about: project.title,
+  about: website ? { '@type': 'Organization', name: website.name, url: website.url } : project.title,
   dateCreated: project.year,
   author: { '@id': `${site.url}/#organization` },
   publisher: { '@id': `${site.url}/#organization` },
@@ -68,6 +70,18 @@ const schema = {
               <dt>Year</dt>
               <dd>{project.year}</dd>
             </div>
+            {
+              website && (
+                <div>
+                  <dt>Website</dt>
+                  <dd>
+                    <a class="text-link" href={website.url}>
+                      {websiteHost}
+                    </a>
+                  </dd>
+                </div>
+              )
+            }
             <div>
               <dt>Service</dt>
               <dd><a class="text-link" href={`/services/${service.slug}`}>{service.navLabel}</a></dd>
@@ -131,6 +145,17 @@ const schema = {
                   </figure>
                 ))}
               </section>
+            )
+          }
+
+          {
+            website && (
+              <p class="cs-product">
+                See the live site:{' '}
+                <a class="text-link" href={website.url}>
+                  {website.name}, {website.description}
+                </a>
+              </p>
             )
           }
 
@@ -201,6 +226,8 @@ const schema = {
   .cs-facts dd {
     margin-top: 0.25rem;
     color: var(--text);
+    /* a long web address wraps rather than running out of the box */
+    overflow-wrap: anywhere;
   }
   .cs-facts .tag-row {
     margin-top: 0.4rem;

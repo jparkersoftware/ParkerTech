@@ -50,6 +50,12 @@ export interface Project {
   coverFit?: 'cover' | 'contain';
   gallery?: { src: string; caption: string }[];
   quote?: { text: string; name: string; role: string };
+  /**
+   * The client's own live site, for a client who has agreed to be named.
+   * Shown as a normal link on the case study; `description` is the link text
+   * after the name, so say what the client does.
+   */
+  website?: { url: string; name: string; description: string };
 }
 
 export const projects: Project[] = [
@@ -195,6 +201,40 @@ export const projects: Project[] = [
     cover: '/projects/options-portal.svg',
     coverAlt: 'Options Portal form with pathway questions, then KS3 and KS4 subject choices',
     coverFit: 'cover',
+  },
+  {
+    title: 'The School Safety Partnership',
+    slug: 'school-safety-partnership',
+    kind: 'Bespoke build',
+    service: 'bespoke-builds-and-data',
+    categories: ['Bespoke builds'],
+    outcome: "A new consultancy's website, showing in Google for school safety searches in its first month.",
+    summary:
+      'A website for a new health and safety consultancy for schools, based near Cambridge: redesigned, launched on its own domain and set up to be found on Google.',
+    client: { type: 'Health and safety consultancy', region: 'Cambridgeshire' },
+    challenge:
+      'The School Safety Partnership is a new consultancy giving schools independent health and safety advice, audits and action plans. Its founder had a first version of the site up and wanted one that looked as professional as the service behind it. A headteacher or school business manager needed to see quickly what she does, why she can be trusted on a school site and how to start a conversation. As a brand-new web address, the site also had to earn its place in Google from nothing.',
+    built: [
+      "A new one-page design in the consultancy's own colours: services, how the work runs, the founder's background, testimonials and common questions",
+      'An illustrated plan of a school site, where selecting a marker shows what a health and safety review checks in that part of the school',
+      "An enquiry form that goes straight to the founder's inbox, with a free 30-minute call as the first step",
+      'Groundwork for search: page titles and descriptions written around what schools look for, structured data for the business, its services and its FAQs, a sitemap and Google Search Console',
+      'A cookie banner, so visitor analytics load only after someone accepts',
+      "The move to the consultancy's own web address, with the wording checked line by line with the founder before launch",
+      'A monthly report in plain English: how often the site appeared in Google, how many people visited and what to do next',
+    ],
+    result:
+      "The site is live on the consultancy's own domain. In its first month Google was showing it for searches such as “school safety consultant”, and every enquiry from the form lands in the founder's inbox. Each month she gets a short report on how the site is doing and the next step worth taking.",
+    tech: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages', 'FormSubmit', 'Google Analytics', 'Google Search Console'],
+    year: '2026',
+    cover: '/projects/school-safety-partnership.webp',
+    coverAlt:
+      'The School Safety Partnership home page: “Practical health and safety advice from someone who understands schools”, beside an illustrated plan of a school site',
+    website: {
+      url: 'https://www.theschoolsafetypartnership.co.uk/',
+      name: 'The School Safety Partnership',
+      description: 'health and safety consultant for schools',
+    },
   },
   {
     title: 'Staff Leave Request System',

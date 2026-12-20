@@ -19,8 +19,10 @@ const featured = ['parkermarker', 'staff-leave-request-system', 'leadership-data
   .map(projectBySlug)
   .filter((p) => p !== undefined);
 
-// FamilyOne is for families, not schools, so it doesn't count here.
-const schoolProjects = projects.filter((p) => p.client.type !== 'Families');
+// FamilyOne is for families and The School Safety Partnership is a consultancy,
+// so neither counts as a school project here.
+const notSchools = ['familyone', 'school-safety-partnership'];
+const schoolProjects = projects.filter((p) => !notSchools.includes(p.slug));
 
 const heroFacts = [
   `${schoolProjects.length} school projects delivered`,
