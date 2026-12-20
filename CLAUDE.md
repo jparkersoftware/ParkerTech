@@ -15,7 +15,7 @@ Joseph runs Claude from this dir most often. The **vault CLAUDE.md** at `/Users/
 | `src/data/site.ts` | Company details, contact, hero, About, due diligence, testimonials | Edit here, no HTML needed. Empty strings don't render |
 | `src/data/services.ts`, `products.ts`, `projects.ts` | Service pages, product pages, case studies | Company voice only; keep client schools anonymous |
 | `public/` | Static assets served as-is | |
-| `dist/` | Build output (committed for GH Pages) | DO NOT hand-edit |
+| `dist/` | Local build output | Git-ignored; the deploy workflow builds its own |
 | `astro.config.mjs` | Astro build config | |
 | `firebase.json`, `firestore.rules`, `.firebaserc` | Firebase config for CC data layer | |
 | `cc-mcp/` | MCP server (self-contained TS project) | See `cc-mcp/README.md` |
@@ -57,7 +57,7 @@ When adding a new MCP tool: copy the structure of an existing one in `index.ts` 
 
 ## Honest constraints
 
-- **GH Pages serves `dist/`**, so committed builds matter. Run `npm run build` before pushing if you've changed source.
+- **`dist/` is not committed.** The deploy workflow (`.github/workflows/deploy.yml`) builds the site from source on every push to `main`. Still run `npm run build` before pushing, so a broken build shows up locally rather than in a failed deploy.
 - **cc-mcp hook paths are absolute** in `~/.claude/settings.json` (`/Users/jelst/Documents/ParkerTech Portfolio/cc-mcp/hooks/*`). If you move this repo, update those paths.
 - **The vault is the long-term memory.** When you make a substantive change here, consider whether a Knowledge note in the vault would help future sessions. cc-mcp's `vault_write_knowledge` is the tool.
 - **Don't paste secrets** into cc-mcp source or commits. Firebase Admin uses Application Default Credentials.
